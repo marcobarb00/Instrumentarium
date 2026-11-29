@@ -141,7 +141,7 @@ function checkMeasurement(): void {
   const spanned = xs.trueAngle(), miss = endMisses();
   const foot = `Where the error came from: the transom’s ends spanned ${dm(spanned)} (${signedDm(spanned - truth)} from the true angle), `
     + `with the ends ${dm(miss.worst)} at most from their stars; reading the scale ${signedDm(yours - spanned)}. `
-    + 'Observers found the cross-staff hard to use well: the eye cannot look at both ends at once, and it never sits exactly at the end of the staff. Here it does.';
+    + 'The cross-staff was hard to use well: the eye cannot look at both ends at once, and it never sits exactly at the end of the staff. Here it does.';
   check.show(`${displayName(starA)} to ${displayName(starB)}`, [
     { quantity: 'Angle between them', yours, truth, format: dm, formatError: signedDm },
   ], {
