@@ -116,7 +116,7 @@ export function armillaryExplanation(show: ArmillaryShows): ExplainSection[] {
       id: 'ecliptic', title: 'Measuring along the sun’s path',
       body: [
         'Ptolemy placed the stars by the ecliptic, the circle the sun follows through the year. A star’s longitude is how far along the ecliptic it lies, counted from the spring equinox in twelve signs of 30°; its latitude is how far north or south of the ecliptic it stands. His star catalogue in the Almagest gives every star this way.',
-        'The ecliptic suited him because the sun, moon and planets all move along it: measuring the stars against the same circle makes it easy to say where the wanderers are among them.',
+        'The ecliptic suited him because the sun, moon and planets all move along it: measuring the stars against the same circle makes it easy to say where the moon and planets are among them.',
       ],
       figure: coordinatesFigure(),
       figureLabel: 'The sphere with the ecliptic: a star’s longitude runs along the ecliptic from 0°, its latitude up from the ecliptic toward the pole of the ecliptic.',
@@ -136,7 +136,7 @@ export function armillaryExplanation(show: ArmillaryShows): ExplainSection[] {
       id: 'guide', title: 'Why you need a guide',
       body: [
         'With the pole set, the rings can still turn on their axle, and only one position matches the sky: the one where the instrument’s ecliptic lies along the real ecliptic. But the ecliptic is not drawn on the sky. You cannot sight it.',
-        'What you can sight is a body whose longitude you already know: the moon, from tables of its motion, or a star already measured. Ptolemy used the sun by day and the moon at dusk. The guide ties the rings to the sky.',
+        'What you can sight is a body whose longitude you already know: the moon, from tables of its motion, or a star already measured. Ptolemy used the sun by day and the moon at dusk. This page calls that body the guide: it ties the rings to the sky.',
       ],
       show: { label: 'Show me the outer ring', run: show.outer },
     },

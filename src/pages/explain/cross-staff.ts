@@ -81,7 +81,7 @@ export function crossStaffExplanation(show: CrossStaffShows): ExplainSection[] {
     {
       id: 'angle', title: 'What is being measured',
       body: [
-        'The cross-staff measures the angle between two stars: how far apart they look. Unlike altitude, this angle does not change as the sky turns or as you travel. Two stars keep the same distance all night, every night, seen from anywhere.',
+        'The cross-staff measures the angle between two stars: how far apart they look. Unlike an altitude, it does not change as the sky turns, and it is the same wherever on Earth you stand.',
         'Levi ben Gerson described such an instrument in the 14th century for measuring the sky. Angles between stars are what a star map is built from.',
       ],
       figure: angleFigure(),
