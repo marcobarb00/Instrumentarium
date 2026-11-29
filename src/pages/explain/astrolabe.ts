@@ -183,7 +183,7 @@ export function astrolabeExplanation(show: AstrolabeShows): ExplainSection[] {
       id: 'rete', title: 'The rete: the turning stars',
       body: [
         'Over the plate lies the rete, a pierced map of the sky. Each pointer marks a bright star; the ring set off-centre is the ecliptic, the sun’s yearly path among the stars, divided into the signs of the zodiac.',
-        'The rete turns about the pole at the centre, once a day, as the sky turns over your head; the plate stays still, as your horizon does. Only stars with a pointer can be used, which is why the star list is shorter than the sky.',
+        'The rete turns about the pole at the centre, once a day, as the sky turns over your head; the plate stays still, as your horizon does. Only stars with a pointer can be used, which is why this page offers fewer stars than the others.',
       ],
       figure: reteFigure(),
       figureLabel: 'The rete: an off-centre ecliptic ring and star pointers, turning about the pole.',
@@ -204,7 +204,7 @@ export function astrolabeExplanation(show: AstrolabeShows): ExplainSection[] {
       id: 'altitude', title: 'Why you measure an altitude',
       body: [
         'The astrolabe hangs from its ring, so it always stands upright. When the star shows through both sights of the alidade on the back, the alidade points straight at it, and its tip gives the angle above level: the star’s altitude.',
-        'That altitude is the one thing about the star’s present position you can measure. The next step turns it into the whole sky.',
+        'That altitude is the one thing about the star’s present position you can measure. The next step uses it to set the whole rete.',
       ],
       figure: altitudeFigure(),
       figureLabel: 'The hanging astrolabe with its alidade pointing at a star; the angle above level is the altitude.',
