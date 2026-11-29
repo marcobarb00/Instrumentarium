@@ -87,9 +87,12 @@ function drawDrum(g: CanvasRenderingContext2D, W: number, H: number): void {
     strokeLine(g, [x(m), 0], [x(m), H * L], m % 5 === 0 ? 3 : 2);
     if (m === 0) strokeLine(g, [W, 0], [W, H * L], 3);
   }
+  const font = `600 34px ${ENGRAVE_FONT}`;
   for (let m = 0; m < 60; m += 10) {
-    engraveText(g, String(m), x(m) - 2, H * 0.76, -Math.PI / 2, `600 34px ${ENGRAVE_FONT}`);
+    engraveText(g, String(m), x(m) - 2, H * 0.76, -Math.PI / 2, font);
   }
+  // The 0 sits on the seam where the canvas wraps: draw it at the right edge too, so both halves show.
+  engraveText(g, '0', W - 2, H * 0.76, -Math.PI / 2, font);
 }
 
 /** Drum u → minutes. */

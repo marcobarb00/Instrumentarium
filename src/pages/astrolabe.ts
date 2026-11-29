@@ -137,7 +137,7 @@ document.body.append(sightFacing);
 const sightBtn = button('Look through the sights', () => (stage.inSight ? stage.exitSight() : stage.enterSight(sight)), 'primary');
 const zoomAli = button('Zoom to the alidade’s end', () => { astro.pose(); viewFace(false, astro.alidadeTip(), 0.3); focus('sight'); });
 const readAlt = numberField('Altitude you read °', { step: 0.5, placeholder: 'e.g. 21.5', min: 0, max: 90 });
-s2.append(turnS.el, aliS.el, status, facing, sightBtn, zoomAli, readAlt.el);
+s2.append(sightBtn, turnS.el, aliS.el, status, facing, zoomAli, readAlt.el);
 
 function setAim(az: number, alt: number): void {
   astro.setAim(az, Math.max(0, Math.min(90, alt)));
