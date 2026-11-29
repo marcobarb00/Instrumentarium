@@ -13,6 +13,7 @@ import { standingViewToward } from '../three/views';
 import { MeasurementCheck } from '../ui/check';
 import { button, checkbox, h, numberField, selectField, slider } from '../ui/dom';
 import { observerControls } from '../ui/observer-controls';
+import { nudgePad } from '../ui/nudge-pad';
 import { instrumentShell } from '../ui/shell';
 import { sextantExplanation } from './explain/sextant';
 
@@ -100,7 +101,7 @@ const s2 = shell.section('2 · Face the star', { why: 'glass' });
 s2.append(h('p', {}, 'Turn until the star is straight ahead, then look through the telescope. Through the clear left half of the horizon glass you see the sea horizon; the silvered right half shows the sky above it, raised by the reading on the arc.'));
 const turnS = slider({ label: 'Turn', min: 0, max: 360, step: 0.05, value: sextant.az, format: noValue, onInput: v => setAim(v) });
 const sightBtn = button('Look through the telescope', () => (stage.inSight ? stage.exitSight() : stage.enterSight(sight)), 'primary');
-s2.append(turnS.el, sightBtn);
+s2.append(sightBtn, turnS.el);
 
 // ---- 3 · bring the star down ----
 const s3 = shell.section('3 · Bring the star down to the horizon', { why: 'mirrors' });
@@ -126,8 +127,10 @@ const sight: SightHooks = {
   wideBack: 0,
   afterRender: renderMirrorHalf,
   keysMoveImage: true,
+  pad: { label: '◀ ▶ turn · ▲ ▼ star image' },
 };
 stage.setAimHooks(sight);
+nudgePad(stage, { closeUps: true });
 stage.onSightChange(on => {
   sightBtn.textContent = on ? 'Lower the sextant' : 'Look through the telescope';
   shell.showSight(on, { exit: () => stage.exitSight(), zoom: d => stage.zoomSight(d) });

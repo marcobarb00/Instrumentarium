@@ -71,8 +71,11 @@ export function instrumentShell(o: { id: string; kicker: string; title: string; 
     h('p', { class: 'lead' }, o.lead),
     h('div', { class: 'double-rule' }));
 
-  const handle = h('button', { type: 'button', class: 'sheet-handle', 'aria-expanded': 'true' },
-    h('span', { class: 'grip', 'aria-hidden': 'true' }), h('span', {}, o.title));
+  // A chevron: pointing down while the sheet is open (tap to lower it), up while it is lowered.
+  const chevron = h('span', { class: 'chevron', 'aria-hidden': 'true' });
+  chevron.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const handle = h('button', { type: 'button', class: 'sheet-handle', 'aria-expanded': 'true', 'aria-label': `Hide the ${o.title} panel` },
+    chevron, h('span', {}, o.title));
   const inner = h('div', { class: 'panel-inner' }, handle, body);
   const panel = graduatedFrame(inner, { className: 'panel', corner: 12, band: 26 });
   panel.setAttribute('role', 'complementary');
@@ -81,6 +84,7 @@ export function instrumentShell(o: { id: string; kicker: string; title: string; 
   const setSheetOpen = (open: boolean) => {
     panel.classList.toggle('collapsed', !open);
     handle.setAttribute('aria-expanded', String(open));
+    handle.setAttribute('aria-label', `${open ? 'Hide' : 'Show'} the ${o.title} panel`);
   };
   handle.addEventListener('click', () => setSheetOpen(panel.classList.contains('collapsed')));
 

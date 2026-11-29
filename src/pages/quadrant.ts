@@ -10,6 +10,7 @@ import { standingViewToward } from '../three/views';
 import { MeasurementCheck } from '../ui/check';
 import { button, checkbox, h, numberField, selectField, slider } from '../ui/dom';
 import { observerControls } from '../ui/observer-controls';
+import { nudgePad } from '../ui/nudge-pad';
 import { instrumentShell } from '../ui/shell';
 import { quadrantExplanation } from './explain/quadrant';
 
@@ -89,7 +90,7 @@ const turn = slider({ label: 'Turn', min: 0, max: 360, step: 0.05, value: quadra
 const tilt = slider({ label: 'Tilt', min: 0, max: 89, step: 0.05, value: quadrant.alt, format: noValue, onInput: v => setAim(quadrant.az, v) });
 const status = h('div', { class: 'status', role: 'status' }, 'Off target');
 const sightBtn = button('Look through the sights', () => (stage.inSight ? stage.exitSight() : stage.enterSight(sight)), 'primary');
-s2.append(turn.el, tilt.el, status, sightBtn);
+s2.append(sightBtn, turn.el, tilt.el, status);
 
 function setAim(az: number, alt: number): void {
   quadrant.setAim(az, alt);
@@ -99,9 +100,11 @@ const sight: SightHooks = {
   eye: out => quadrant.eye(out),
   aim: out => quadrant.sightDirection(out),
   nudge: (right, up) => setAim(quadrant.az + right / Math.max(0.2, Math.cos(quadrant.alt * D2R)), quadrant.alt + up),
+  pad: { label: '◀ ▶ turn · ▲ ▼ tilt' },
   fov: 9,
 };
 stage.setAimHooks(sight);
+nudgePad(stage, { closeUps: true });
 stage.onSightChange(on => {
   sightBtn.textContent = on ? 'Step back from the instrument' : 'Look through the sights';
   shell.showSight(on, { exit: () => stage.exitSight(), zoom: d => stage.zoomSight(d) });

@@ -13,8 +13,9 @@ import { SIGN_NAMES } from '../instruments/armillary/drawings';
 import { CENTER_Y, PtolemyArmillary } from '../instruments/armillary/model';
 import { Stage, WebGLUnavailableError, type SightHooks } from '../three/stage';
 import { MeasurementCheck } from '../ui/check';
-import { button, checkbox, h, numberField, selectField, slider } from '../ui/dom';
+import { button, checkbox, h, numberField, repeatButton, selectField, slider } from '../ui/dom';
 import { observerControls } from '../ui/observer-controls';
+import { nudgePad } from '../ui/nudge-pad';
 import { instrumentShell } from '../ui/shell';
 import { armillaryExplanation } from './explain/armillary';
 
@@ -249,17 +250,6 @@ function moveActive(right: number, up: number): void {
   const p = PARTS[active];
   if (p.move2) { if (right) p.move(right); if (up) p.move2(up); } else p.move(right + up);
 }
-/** A button that repeats while it is held down. */
-function repeatButton(text: string, aria: string, act: () => void): HTMLButtonElement {
-  const b = button(text, () => {});
-  b.setAttribute('aria-label', aria);
-  let timer = 0;
-  const stop = () => { clearInterval(timer); timer = 0; };
-  b.addEventListener('pointerdown', () => { act(); stop(); timer = window.setInterval(act, 90); });
-  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, stop);
-  b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { act(); e.preventDefault(); } });
-  return b;
-}
 const barRow = (label: string, move: (d: number) => void) => h('div', { class: 'part-row' },
   repeatButton('«', `${label}: back a quarter degree`, () => move(-BAR_COARSE)), repeatButton('‹', `${label}: back a little`, () => move(-BAR_FINE)),
   h('span', { class: 'part-name' }, label),
@@ -335,6 +325,7 @@ const ringView: SightHooks = {
   // edge where the view asks fails: as the rings turn the edge sweeps across the sky, stops and comes
   // back, and beyond that point no turn will do, so the solution jumps from side to side.)
   nudge: (right, up) => arm.setTurn(arm.turn + (Math.abs(right) >= Math.abs(up) ? right : up)),
+  pad: { label: 'All the rings', oneAxis: true },
   // Larger steps in the wide view, fine ones close up.
   get keyStep() { return Math.max(KEY_STEP, stage.camera.fov / 40); },
   fov: 4,
@@ -354,6 +345,7 @@ const sights: SightHooks = {
   eye: out => arm.sightEye(out),
   aim: out => arm.sightAim(out),
   nudge: (right, up) => { arm.pointSightsAt(turnedAim(arm.sightAim(), right, up)); },
+  pad: { label: 'Aim the sights' },
   fov: 4,
   wideBack: 0.3,
 };
@@ -382,6 +374,8 @@ stage.setAimHooks({
   nudge: (right, up) => moveActive(right, up),
   keyStep: KEY_STEP,
 });
+// On-screen arrows in the sight views; elsewhere the fine-adjustment bar does the same job.
+nudgePad(stage);
 
 // ---- updates ----
 let target: Star | null = null;

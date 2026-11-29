@@ -78,3 +78,22 @@ export function sym(s: string): HTMLElement { return h('i', {}, s); }
 export function fmtDeg(v: number, digits = 1): string {
   return `${v < 0 ? '−' : ''}${Math.abs(v).toFixed(digits)}°`;
 }
+
+/** A button that acts once when pressed and then repeats while it is held down. */
+export function repeatButton(text: string, aria: string, act: () => void, o: { delay?: number; every?: number } = {}): HTMLButtonElement {
+  const b = button(text, () => {});
+  b.setAttribute('aria-label', aria);
+  b.style.touchAction = 'none';
+  let timer = 0;
+  const stop = () => { clearTimeout(timer); clearInterval(timer); timer = 0; };
+  b.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    act(); stop();
+    timer = window.setTimeout(() => { timer = window.setInterval(act, o.every ?? 90); }, o.delay ?? 350);
+  });
+  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, stop);
+  b.addEventListener('contextmenu', e => e.preventDefault());
+  b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { act(); e.preventDefault(); } });
+  return b;
+}
