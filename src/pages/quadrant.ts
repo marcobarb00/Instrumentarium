@@ -10,6 +10,7 @@ import { standingViewToward } from '../three/views';
 import { MeasurementCheck } from '../ui/check';
 import { button, checkbox, h, numberField, selectField, slider } from '../ui/dom';
 import { observerControls } from '../ui/observer-controls';
+import { nudgePad } from '../ui/nudge-pad';
 import { instrumentShell } from '../ui/shell';
 import { quadrantExplanation } from './explain/quadrant';
 
@@ -99,9 +100,11 @@ const sight: SightHooks = {
   eye: out => quadrant.eye(out),
   aim: out => quadrant.sightDirection(out),
   nudge: (right, up) => setAim(quadrant.az + right / Math.max(0.2, Math.cos(quadrant.alt * D2R)), quadrant.alt + up),
+  pad: { label: '◀ ▶ turn · ▲ ▼ tilt' },
   fov: 9,
 };
 stage.setAimHooks(sight);
+nudgePad(stage, { closeUps: true });
 stage.onSightChange(on => {
   sightBtn.textContent = on ? 'Step back from the instrument' : 'Look through the sights';
   shell.showSight(on, { exit: () => stage.exitSight(), zoom: d => stage.zoomSight(d) });

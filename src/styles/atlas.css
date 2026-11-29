@@ -163,6 +163,25 @@ body.in-sight .facing { display: block; }
 .xs-status { bottom: 136px; padding: 4px 12px; background: var(--paper); border: 1px solid var(--ink); font-size: 14px; white-space: nowrap; }
 .xs-status.on { color: var(--green); border-color: var(--green); }
 body.in-sight .xs-controls { display: flex; }
+/* On-screen arrow keys for fine positioning, beside the view, in the sight views and close-ups. */
+.nudge-pad {
+  position: fixed; right: 16px; top: var(--cy, 50%); transform: translateY(-50%); z-index: 5; display: none;
+  flex-direction: column; align-items: center; gap: 4px; padding: 6px; background: var(--paper); border: 1px solid var(--ink);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.nudge-pad.on { display: flex; }
+.pad-label { max-width: 150px; text-align: center; font-family: var(--caps); font-size: 13px; line-height: 1.2; letter-spacing: 0.05em; color: var(--rubric); }
+.pad-grid { display: grid; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 46px); gap: 3px; }
+.pad-grid .btn { width: auto; margin: 0; min-height: 0; padding: 0; font-size: 18px; line-height: 1; }
+.pad-grid .pad-up { grid-area: 1 / 2; }
+.pad-grid .pad-left { grid-area: 2 / 1; }
+.pad-grid .pad-fine { grid-area: 2 / 2; font-family: var(--caps); font-size: 13px; letter-spacing: 0.04em; }
+.pad-grid .pad-right { grid-area: 2 / 3; }
+.pad-grid .pad-down { grid-area: 3 / 2; }
+.nudge-pad.one-axis .pad-up, .nudge-pad.one-axis .pad-down { display: none; }
+.nudge-pad.one-axis .pad-grid { grid-template-rows: 46px; }
+.nudge-pad.one-axis .pad-grid > * { grid-row: 1; }
+@media (prefers-reduced-motion: reduce) { .sheet-handle .chevron { transition: none; } }
 body.in-sight .xs-status { display: block; }
 .webgl-error {
   position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center;
@@ -246,7 +265,13 @@ table.log caption { text-align: left; font-family: var(--caps); letter-spacing: 
     background: var(--paper-2); border: 0; border-bottom: 1px solid var(--ink); cursor: pointer;
     font-family: var(--caps); font-size: 17px; letter-spacing: 0.12em; text-align: left;
   }
-  .sheet-handle .grip { width: 28px; height: 7px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); flex: none; }
+  .sheet-handle .chevron {
+    display: flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; margin-left: -6px;
+    border: 1px solid var(--ink); border-radius: 50%; color: var(--ink); background: var(--paper-3);
+    transition: transform 0.2s ease;
+  }
+  .sheet-handle .chevron svg { display: block; width: 22px; height: 22px; }
+  .panel.collapsed .sheet-handle .chevron { transform: rotate(180deg); }
   .panel.collapsed .panel-body { display: none; }
   .panel.collapsed .sheet-handle { border-bottom: 0; }
   .panel-body .kicker, .panel-body h1 { display: none; }
@@ -255,6 +280,10 @@ table.log caption { text-align: left; font-family: var(--caps); letter-spacing: 
   .part-name { min-width: 120px; font-size: 14px; }
   .facing { left: 50%; top: 112px; font-size: 13px; }
   .xs-controls { left: 50%; bottom: 58px; flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 24px); }
+  .nudge-pad { right: 6px; padding: 4px; gap: 3px; }
+  .nudge-pad .pad-label { max-width: 118px; font-size: 12px; }
+  .pad-grid { grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(3, 38px); }
+  .nudge-pad.one-axis .pad-grid { grid-template-rows: 38px; }
   .xs-status { left: 50%; bottom: auto; top: 112px; white-space: normal; width: max-content; max-width: calc(100vw - 32px); font-size: 13px; }
 }
 

@@ -12,6 +12,7 @@ import { Stage, WebGLUnavailableError, type SightHooks } from '../three/stage';
 import { MeasurementCheck } from '../ui/check';
 import { button, checkbox, h, numberField, selectField, slider } from '../ui/dom';
 import { observerControls } from '../ui/observer-controls';
+import { nudgePad } from '../ui/nudge-pad';
 import { instrumentShell } from '../ui/shell';
 import { crossStaffExplanation } from './explain/cross-staff';
 
@@ -181,6 +182,7 @@ const sight: SightHooks = {
   eye: out => xs.eye(out),
   aim: out => (glance === 0 ? out.copy(xs.aim) : xs.endDirection(glance, out)),
   nudge: (right, up) => { xs.setAim(turnedAim(xs.aim, right, up)); },
+  pad: { label: 'Aim the staff' },
   fov: 6,
   // Opens wide enough for the longest angle this transom spans.
   get wideFov() { return Math.min(90, Math.ceil(angleRange(xs.current)[1] * 1.25 / 5) * 5); },
@@ -234,6 +236,8 @@ stage.onSightChange(on => {
   shell.showSight(on, { exit: () => stage.exitSight(), zoom: d => stage.zoomSight(d) });
 });
 stage.setAimHooks(sight);
+// On-screen arrows while looking along the staff (its close-up is for reading, not aiming).
+nudgePad(stage);
 
 stage.setHomeView(() => {
   // From behind the observer's left shoulder, looking past the middle of the staff toward the stars.

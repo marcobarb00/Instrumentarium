@@ -31,6 +31,8 @@ export interface SightHooks {
   keysMoveImage?: boolean;
   /** Degrees per arrow-key press (default: AIM_STEP, or in the sight view a step that follows the zoom). */
   keyStep?: number;
+  /** What the on-screen nudge pad moves, e.g. 'Rete'; `oneAxis` shows only ◀ ▶ (both keys' axes do the same). */
+  pad?: { label: string; oneAxis?: boolean };
 }
 
 /** Sight view: it opens wide, with the eye this far behind the near sight, and zooms in to the sights. */
@@ -117,6 +119,9 @@ export class Stage {
   }
 
   get inSight(): boolean { return this.sightHooks !== null; }
+  /** True after a flight to a detail (flyTo), until the next return home. */
+  get closeUp(): boolean { return this.isCloseUp; }
+  private isCloseUp = false;
 
   private readonly highlighter = new Highlighter();
   private followed: { obj: THREE.Object3D; prev: THREE.Matrix4 } | null = null;
@@ -166,6 +171,7 @@ export class Stage {
       this.followed = null;
       this.controls.update();
     } else this.flyTo(v.position, v.target, ms);
+    this.isCloseUp = false;
   }
 
   /**
@@ -176,6 +182,7 @@ export class Stage {
   flyTo(pos: THREE.Vector3, target: THREE.Vector3, ms = 900, up = new THREE.Vector3(0, 1, 0)): void {
     if (this.inSight) this.exitSight();
     this.followed = null;
+    this.isCloseUp = true;
     this.fly = {
       start: performance.now(), ms, p0: this.camera.position.clone(), t0: this.controls.target.clone(), p1: pos.clone(), t1: target.clone(),
       u0: this.camera.up.clone(), u1: up.clone().normalize(),
@@ -334,6 +341,21 @@ export class Stage {
   private aimKeys: SightHooks | null = null;
   /** Hooks used by the arrow keys when not in sight mode. */
   setAimHooks(h: SightHooks): void { this.aimKeys = h; }
+  /** What the arrow keys move now: the sight view's aim, or the part in hand. */
+  get activeAim(): SightHooks | null { return this.sightHooks ?? this.aimKeys; }
+
+  /**
+   * One arrow-key step: `dx` / `dy` are −1, 0 or 1 (dy = 1 is ↑), `fine` is
+   * Shift's small step. Used by the keys and by the on-screen nudge pad.
+   */
+  nudgeAim(dx: number, dy: number, fine = false): void {
+    const h = this.activeAim;
+    if (!h) return;
+    // In the sight view the normal step follows the zoom: coarse when wide, fine when close.
+    const normal = h.keyStep ?? (this.inSight ? Math.min(2, Math.max(0.25, this.camera.fov / 20)) : AIM_STEP);
+    const s = fine ? AIM_STEP_FINE : normal;
+    h.nudge(dx * s, dy * s * (h.keysMoveImage ? -1 : 1));
+  }
 
   private bindAiming(): void {
     addEventListener('keydown', e => {
@@ -349,15 +371,12 @@ export class Stage {
         e.preventDefault();
         return;
       }
-      const h = this.sightHooks ?? this.aimKeys;
-      if (!h) return;
-      // In the sight view the normal step follows the zoom: coarse when wide, fine when close.
-      const normal = h.keyStep ?? (this.inSight ? Math.min(2, Math.max(0.25, this.camera.fov / 20)) : AIM_STEP);
-      const s = e.shiftKey ? AIM_STEP_FINE : normal;
-      if (e.key === 'ArrowLeft') h.nudge(-s, 0);
-      else if (e.key === 'ArrowRight') h.nudge(s, 0);
-      else if (e.key === 'ArrowUp') h.nudge(0, h.keysMoveImage ? -s : s);
-      else if (e.key === 'ArrowDown') h.nudge(0, h.keysMoveImage ? s : -s);
+      if (!this.activeAim) return;
+      const f = e.shiftKey;
+      if (e.key === 'ArrowLeft') this.nudgeAim(-1, 0, f);
+      else if (e.key === 'ArrowRight') this.nudgeAim(1, 0, f);
+      else if (e.key === 'ArrowUp') this.nudgeAim(0, 1, f);
+      else if (e.key === 'ArrowDown') this.nudgeAim(0, -1, f);
       else return;
       e.preventDefault();
     });

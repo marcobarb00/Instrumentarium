@@ -13,6 +13,7 @@ import { standingViewToward } from '../three/views';
 import { MeasurementCheck } from '../ui/check';
 import { button, checkbox, h, numberField, selectField, slider } from '../ui/dom';
 import { observerControls } from '../ui/observer-controls';
+import { nudgePad } from '../ui/nudge-pad';
 import { instrumentShell } from '../ui/shell';
 import { sextantExplanation } from './explain/sextant';
 
@@ -126,8 +127,10 @@ const sight: SightHooks = {
   wideBack: 0,
   afterRender: renderMirrorHalf,
   keysMoveImage: true,
+  pad: { label: '◀ ▶ turn · ▲ ▼ star image' },
 };
 stage.setAimHooks(sight);
+nudgePad(stage, { closeUps: true });
 stage.onSightChange(on => {
   sightBtn.textContent = on ? 'Lower the sextant' : 'Look through the telescope';
   shell.showSight(on, { exit: () => stage.exitSight(), zoom: d => stage.zoomSight(d) });
