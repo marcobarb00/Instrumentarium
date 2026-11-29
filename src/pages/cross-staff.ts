@@ -101,7 +101,7 @@ s3.append(
     h('li', {}, 'Aim the staff between the two stars: drag, or use the arrow keys.'),
     h('li', {}, 'Turn the transom until it lies along the line from one star to the other: ⟲ ⟳, or the A and D keys.'),
     h('li', {}, 'Slide the transom until one end touches each star: nearer the eye to widen the angle, farther to narrow it. W and S keys, or the buttons.'),
-    h('li', {}, '“Glance” looks at one end, then the other, as the observer’s eye had to: hard to see both ends at once.')),
+    h('li', {}, '“Glance” looks at one end, then the other, as a real observer had to: the eye cannot take in both ends at once.')),
 );
 const sightBtn = button('Put the staff to your eye', () => (stage.inSight ? stage.exitSight() : enterSight()));
 const rollS = slider({ label: 'Turn the transom', min: -180, max: 180, step: 0.05, value: 0, format: noValue, onInput: v => xs.setRoll(v) });
@@ -141,7 +141,7 @@ function checkMeasurement(): void {
   const spanned = xs.trueAngle(), miss = endMisses();
   const foot = `Where the error came from: the transom’s ends spanned ${dm(spanned)} (${signedDm(spanned - truth)} from the true angle), `
     + `with the ends ${dm(miss.worst)} at most from their stars; reading the scale ${signedDm(yours - spanned)}. `
-    + 'Observers found the cross-staff hard to use well: the eye cannot look at both ends at once, and it never sits exactly at the end of the staff. Here it does.';
+    + 'The cross-staff was hard to use well: the eye cannot look at both ends at once, and it never sits exactly at the end of the staff. Here it does.';
   check.show(`${displayName(starA)} to ${displayName(starB)}`, [
     { quantity: 'Angle between them', yours, truth, format: dm, formatError: signedDm },
   ], {

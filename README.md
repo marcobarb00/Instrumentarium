@@ -1,6 +1,6 @@
 # Instrumentarium
 
-**Measure the real night sky with the instruments astronomers used before the telescope.**
+**Measure the real night sky with historical instruments, from Ptolemy's armillary to the navigator's sextant.**
 
 **[Open the site →](https://marcobarb00.github.io/Instrumentarium/)**
 
@@ -40,20 +40,23 @@ Nothing needs installing. It runs in the browser, on a computer or a phone.
 
 ## How true to life it is
 
-**The sky is computed, not drawn.** It holds every star brighter than magnitude 4.5,
-just over 900 of them, from the HYG star catalogue, carried forward to the date you choose.
+### The sky
+
+The sky holds every star brighter than magnitude 4.5, just over 900 of them, from the
+HYG star catalogue, carried forward to the date you choose.
 The positions of the sun and moon come from the standard formulas in Jean Meeus's
 *Astronomical Algorithms*, checked against his worked examples. The moon is drawn where
 it appears from your place, lit by the sun.
 
-**The instruments are measured, not faked.** The scales you read are the engraved
-drawings themselves, and the site's own checks read them the same way. Automated tests
-aim every instrument exactly at real stars and confirm that its scale gives the right
-answer: to a hundredth of a degree for the quadrant, armillary and cross-staff, to a
+### The instruments
+
+The scales you read are the engraved drawings themselves, and the site's own checks read
+them the same way. Automated tests aim every instrument exactly at real stars and confirm
+that its scale gives the right answer: to a hundredth of a degree for the quadrant, armillary and cross-staff, to a
 fraction of a minute of time for the astrolabe, and to a twentieth of a minute of arc
 for the sextant.
 
-**Some things are simplified.**
+### What is simplified
 
 - The air does not bend starlight here (no atmospheric refraction), so stars near the
   horizon sit a little lower than in the real sky. The sextant page explains the

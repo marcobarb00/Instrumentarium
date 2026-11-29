@@ -116,7 +116,7 @@ export function armillaryExplanation(show: ArmillaryShows): ExplainSection[] {
       id: 'ecliptic', title: 'Measuring along the sun’s path',
       body: [
         'Ptolemy placed the stars by the ecliptic, the circle the sun follows through the year. A star’s longitude is how far along the ecliptic it lies, counted from the spring equinox in twelve signs of 30°; its latitude is how far north or south of the ecliptic it stands. His star catalogue in the Almagest gives every star this way.',
-        'The ecliptic suited him because the sun, moon and planets all move along it: measuring the stars against the same circle makes it easy to say where the wanderers are among them.',
+        'The ecliptic suited him because the sun, moon and planets all move along it: measuring the stars against the same circle makes it easy to say where the moon and planets are among them.',
       ],
       figure: coordinatesFigure(),
       figureLabel: 'The sphere with the ecliptic: a star’s longitude runs along the ecliptic from 0°, its latitude up from the ecliptic toward the pole of the ecliptic.',
@@ -136,7 +136,7 @@ export function armillaryExplanation(show: ArmillaryShows): ExplainSection[] {
       id: 'guide', title: 'Why you need a guide',
       body: [
         'With the pole set, the rings can still turn on their axle, and only one position matches the sky: the one where the instrument’s ecliptic lies along the real ecliptic. But the ecliptic is not drawn on the sky. You cannot sight it.',
-        'What you can sight is a body whose longitude you already know: the moon, from tables of its motion, or a star already measured. Ptolemy used the sun by day and the moon at dusk. The guide ties the rings to the sky.',
+        'What you can sight is a body whose longitude you already know: the moon, from tables of its motion, or a star already measured. Ptolemy used the sun by day and the moon at dusk. This page calls that body the guide: it ties the rings to the sky.',
       ],
       show: { label: 'Show me the outer ring', run: show.outer },
     },
@@ -154,7 +154,7 @@ export function armillaryExplanation(show: ArmillaryShows): ExplainSection[] {
       id: 'align', title: 'Why you bring the guide onto the ring',
       body: [
         'In the sky, the guide lies on its own circle of longitude. On the instrument, the outer ring is that circle, but only if the rings are turned as the sky is. Turn them on the axle: when the guide lies in the plane of the outer ring, the instrument’s ecliptic lies on the sky’s.',
-        'You see this by putting your eye level with the ring’s flat face, so that the face shrinks to one straight edge, and turning until that edge cuts the guide in half. Ptolemy says the star should seem fastened to the near and far parts of the face. The ring has some thickness, but the guide is so far away that the face and the middle of the ring point the same way.',
+        'You see this by putting your eye level with the ring’s flat face, so that the face shrinks to one straight edge, and turning until that edge cuts the guide in half. The guide then seems to lie on the near and far parts of the face at once. The ring has some thickness, but the guide is so far away that the face and the middle of the ring point the same way.',
         'There is a second position where the guide also reaches the edge. The ring’s plane passes through the guide there too, but the ecliptic ring then lies away from the zodiac, so keep turning until you reach the right one.',
       ],
       figure: alignFigure(),

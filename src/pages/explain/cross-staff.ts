@@ -81,7 +81,7 @@ export function crossStaffExplanation(show: CrossStaffShows): ExplainSection[] {
     {
       id: 'angle', title: 'What is being measured',
       body: [
-        'The cross-staff measures the angle between two stars: how far apart they look. Unlike altitude, this angle does not change as the sky turns or as you travel. Two stars keep the same distance all night, every night, seen from anywhere.',
+        'The cross-staff measures the angle between two stars: how far apart they look. Unlike an altitude, it does not change as the sky turns, and it is the same wherever on Earth you stand.',
         'Levi ben Gerson described such an instrument in the 14th century for measuring the sky. Angles between stars are what a star map is built from.',
       ],
       figure: angleFigure(),
@@ -112,7 +112,7 @@ export function crossStaffExplanation(show: CrossStaffShows): ExplainSection[] {
       id: 'aim', title: 'Why you aim, turn and slide',
       body: [
         'The two ends of the transom are equally far from the staff, so the staff must point exactly midway between the stars. The transom must also lie along the line joining them, which is why you turn it. Only then does sliding bring both ends onto their stars together.',
-        'The hard part is that your eye cannot look at both ends at once. Observers glanced from one end to the other, and that was a main source of error with this instrument.',
+        'The hard part is that your eye cannot look at both ends at once. Observers had to glance from one end to the other without moving the staff, which made the instrument hard to use well.',
       ],
       figure: aimFigure(),
       figureLabel: 'The view along the staff in three stages: aimed between the two stars, the transom turned along the line joining them, then slid until its ends touch both.',
