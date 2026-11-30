@@ -108,6 +108,13 @@ The built site uses relative paths, so `dist/` can be served from any folder of 
 server. It has to be served over HTTP: opened straight from disk (`file://`), the pages
 stay blank, because browsers block module scripts there.
 
+**Link previews.** Every page carries Open Graph tags, added at build time by a small
+plugin in `vite.config.ts` from the page's own title and description. `SITE_URL` there
+is the published address; change it if the site moves to another domain. The preview
+images are `public/og/*.png`. To remake them after an instrument changes, start
+`npm run dev`, then run `npm run og` (it needs Playwright with Chromium, which is not
+one of the site's dependencies).
+
 **Publishing.** `.github/workflows/deploy-pages.yml` tests, builds and publishes the site
 to GitHub Pages on every push to `main`. In a fork, turn it on once under
 *Settings → Pages → Build and deployment → Source: GitHub Actions*.
@@ -126,6 +133,7 @@ to GitHub Pages on every push to `main`. In a fork, turn it on once under
 | `src/data/stars.json` | The star catalogue (HYG, brighter than magnitude 4.5) |
 | `tests/` | Tests that check the astronomy and read each instrument's scales |
 | `scripts/build-catalogue.mjs` | Rebuilds `stars.json` from the HYG catalogue |
+| `scripts/og-images.mjs` | Makes the link-preview images in `public/og/` |
 | `references/` | The original quadrant prototype and the style reference |
 
 ### Conventions

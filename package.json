@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "catalogue": "node scripts/build-catalogue.mjs"
+    "catalogue": "node scripts/build-catalogue.mjs",
+    "og": "node scripts/og-images.mjs"
   },
   "dependencies": {
     "three": "0.160.0"
